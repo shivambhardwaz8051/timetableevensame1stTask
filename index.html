@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Time Table for CSE Students</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e6d9ff, #f3edff);
+        }
+
+        /* ===== LOGO (LEFT TOP - CIRCLE) ===== */
+        .logo {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            z-index: 10;
+        }
+
+        .logo img {
+            height: 70px;
+            width: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* ===== UNIVERSITY ===== */
+        .university {
+            font-size: 42px;
+            font-weight: 900;
+            color: red;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* ===== EVEN SEMESTER ===== */
+        .semester {
+            font-size: 38px;
+            font-weight: 800;
+            color: #4c1d95;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 10px rgba(76, 29, 149, 0.25);
+        }
+
+        /* ===== TIMETABLE BOX ===== */
+        .timetable-box {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            padding: 25px;
+            border-radius: 18px;
+            width: 92%;
+            max-width: 1100px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            font-size: 15px;
+        }
+
+        th {
+            background: #ede9fe;
+            color: #4c1d95;
+            font-weight: 700;
+        }
+
+        td {
+            color: #7c2d12;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: #1e1b4b;
+            background: #f5f3ff;
+        }
+
+        td:not(:first-child):hover {
+            background: #ddd6fe;
+            color: #312e81;
+            transform: scale(1.05);
+            box-shadow: inset 0 0 0 2px #a78bfa;
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .logo img {
+                height: 55px;
+                width: 55px;
+            }
+            .university {
+                font-size: 30px;
+            }
+            .semester {
+                font-size: 28px;
+            }
+            .title {
+                font-size: 26px;
+            }
+            th, td {
+                font-size: 13px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== LOGO ===== -->
+<div class="logo">
+    <a href="#" target="_blank">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAABwUGAwQIAgH/xABKEAABAwMDAQYDBQQECQ0AAAABAgMEAAURBhIhMQcTIkFRYRRxgRUjMpGhFkJSgnKSlLEXJFNVYqLBwtIIJTM2Q3N0dbLR0+Hw/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAkEQEAAgEEAQMFAAAAAAAAAAAAAQIRAxIhMVETQWEUIjJCUv/aAAwDAQACEQMRAD8AeNFFFAUUVikPIjsuPPKCG20lSlHoABkmgy1iMhlL6WFOoDyklSWyobiB1IHpyKUeqO1/4l/4DSncthWQblM8KE+4BHT3V+VLKRcb3adSpuT0xars0pLgkFzvQ4CMjkcKQUny4wfKg6ur4elLA9tFlbtTDxhSnJ60/eRkABKFdPxnqPPjPFVS49tN/kEiDAgwx/pbnlD68D9KDQ1lrbUKdY3aPb71KjRW5amm20K8KAnwny9QT9a86huPaFpxthd2vUtoSFKDO14K3gfvcDgHyBwr1Aqm/GPquHx61Avl/vyojgr3buR6Zq/9q+qnb7brLFPwW0tpmL+HcUs7yFJ80jCevv8AlzFM/spvEi9aKiSpz635KVuNOuLOSopWcE/TFXCuYNKa8vmlYy4tsVGVGW6XVNvNbsqIAPII9BV+s3bcgqDd8tCmx/lYbm7/AFVY/QmqhwKUEgqUcAdT6V8Q4hxKVIUFJUMgg5BFJHtM7TWbtb0WvTbq/h30ZlSCkoVj/JjPI9/y9ajNH329aUQmNGusaUvufiPsR8LwEbd+EuYwhe3xbfT3oOg6Kq+kNc2bVbWIL3dy0p3ORHeHE+pH8Q56j9KtFAUUUUBRRRQFFFYpD7UZpTr7iGmkDKlrUEhI9yaDLXlYSpJSoZBGCD5iviVpWgLQoKSehHQ0se1PtHNn7yzWFwG4kYkSByIw9B/p/wB1ApNUWhqw6rnWx4rMVmQdpZ2lXdHkAZ4yEkDnzFSlzkaVm2dp5H2i2+wpuK01lkvlpDWAVDd+DdyTjqcCquwzJnzEssNvSpb68JSnK1uLP6k+ZP1NNzSnZdbrSwzcdbPtKcU4lLcMufchSjgBZ/fPt0+dRSwsenbxf3dlotz8kDq4lOG0/NZ4HyzmmBaexW5O7V3e6xo3q3GSp1X9Y4A/I01NTGTatMPu2BpppyIlLiGUtjaUJIKkgeWU5qlSpUydIlMxbhKUlM2LPhvtrKyhl7wFJH8KVc4Plms2th20tCdSM5Y0dkelITZXcLzNWAlSlKW+02AE8qPCeg8/Ssz3ZXolICftCWypTJeSTNR/0YxlfI/DyOenNSNmtt2VKZTcbaUBq5yQ9t5bLTrRKlJz+6V549xWv+z13RYrs1IiuOPJZRbYiUKClKipVneM8ZIPQ/wipunw6ehSJxNkK/2MWyQ0V2bULys9O+Qh1P5o21Ub72XaotCFuojNXFlP70JRUrH9AjP0GaZMqJI+zm4dtgvpflSwp9Ri/ArLbSd2Ctv1OACPWskHUc626ehyu8YfRKe3IVLkKWIjBB2d6vG7lQ27iOM8mm/yn00zGazlz8tK0LU2tCkOJ4UhYwUn3B6VaU3uB+zBd2D7fT/iiZOwbu52bck7ufBhG7G7y96ct5smn9Yx2Wr1DEO7ORw6SnCX2ATgZVgg8+RyDSZ1toW6aRe7x/8Axi3qVhuW2OPYLH7p/Q+XpW3nmJjswOwWwhqHOvzzYC3lfDRyRyEJ5UR6ZVx/LTdrl7RGs7hpGeHI5L0JxQ+IiKPCx5lPor3/ADrpCw3mFfrWxcba8HY7wyD5pPmkjyI8xVZSNFYlPth4Nd4jvCN2zcM49cVloCiiigDxSg7Zr7KucxjR9kadkvufeS22QVKOOUowP6x/lptSi8IzpjJSp4JJbSs4SVY4yfTNc12u+3jRmuZNxvUFTtxUFplNOq2795BKkq548IwRngY+QYmJOrNFMtLTMkW8PFSEw1uZI28ZLRyEj0PnVdYZkT5qGWG3JEqS5hKQdy3FqP6knz+tS2tNSOaqvrl1dipjZbS0htKt21Kc4ycDJ5NM/sS0gmNE/aWe3l+QkphpV+435r+avL2+ZqKkdM6ct3Z1Z0TrkQ5dJOG1ySglDKj0Rn91ORgq8z9KnoM61a006qBJkx3XnmQmUy2fE2vHkk8jB5HyqyTIrMuM5HktpdZcSUrQsZChVEj24x5qrDpxxKpUXIfurrSVKt7SuQ0g48bhHTPQcnyBkxOfh1pakUz+zah3u42lKbZd1Iu1yDQQiBAb3OrAJHeOqUdqARj8WPPk1ngafvKm1BL0LT8ZZyY9qYSp3+Z1Qx+SfrU9ZbJBssYsQWyNx3OuuKK3HlfxLWeVH51AXDWDrNonPOQHYpbUqOl/eHEMvZ2gOgco6hWSNuCDnmrEQ52vNpmfLeRoq0qUTMduU5Z6ql3B5YP8u7aPoK9HQ+nsfdwVNK/iakOIUPqFZrSsF/t0BibFXPkTERpK0odQhySdm1KiVKSD0JV1Pl7Va4khqXFZkx1hxl5CXG1jopJGQfyqsq9+ysiHhVm1BdIxHIaku/FtfUOZVj5KFV+8Qlx+NTW5bcQtll24WQqDamyckPM8qSCSeRuxzyKn+0DVg0hZ2piYhlyH3gyw1u2gqIJ5OD5A9BzVWtva9CZ75nV1tk2aWhO9CO6WsOD2G0EfXj3qTES1W1qzmJSDtsMy3lmH3E96+ub3Lg2ncwwwjGzafVKcBI/iJPrUmJkCI6/p69TG5MZMdJW9PWkFYWohLZz+I4HXrUbaW5htjGqdMW92ImWC7JsbqgEvpycLR5IcI8XHCs4PPNTemYVjnMG8wgJjktalqkyE5dSc42HI8O3G3bxjFZ246dfVi1cXJPtL0KvSktMuCFuWiQvCFk5LCv4FH09D9OvWv2XUt5sMaVHs85yM3JwXAjHUeY44OOMj29K6iu9ri3e2SbdNb3x5CChY8+fMehB5BrlvU9jk6cvsq1SiSplXgcP/AGjZ/Cr6j9c+lbcW+1cpemNR229Mz3p8hTLchangUlaXE5LaiVHPGeSevPlXS9puMa626PPhL3x5DYWhXsf9tcznUxWxHgyRIdtabciI5GQpKcLAH3ieCNwUkEE+XFNbsP8AtNNrmJXFdasa3S5b1PrBWck7gMAZT0OeOc4zRDOooooClb2+KgI09DDzCFz3ZATHdx4m0jlf0PA9OR6CmjmkH28XD4nVcWGlWUw4mceilnJ/RKaCl6Vsy9Q6igWtGdr7o70j91scrP5A/pXVkZluPHbYZQENNoCEJHRIAwBSV7ALWHbtc7qtOfh2RHbPuo7lfXwp/Onf0oIPVd1et8NiNb9puc90R4aVDICyCSsj+FKQVH5Y86XOn7zJOj3HmJT8GFDuQYeeiN94/MK3QVuHhRBKVeXJJ8gBm1XCUly66hvjh+4scFcZj2cKO8dV+Xdj6GqL2SwG7ui5wo9xlxFsiI93jSgoOqTnnatJwQpA6fLJGKBm6PvhvWmW5jSXn5LSC2vvmiyXXEjqMjHPHIyBn2qoags11uS4suXDfRcZMpltSpDjbcZKQSQ3sQpRXjnClZOfbw0ybZCbt8CPCa3FthsISVnJOPMn1rFebd9pwzHD7kdYWlbbzWNzaknIIyCPzFArrK2m2xQ9eXnvgnZa1O2sgpjODds7xtYH3h8OSg43ZJ25xlwIwEgDpWvb4rMGExEjp2ssNpbbST0SBgVsDHlQUPtikmLY7UtPUXeOr5BJKifySaur8ONL2mTHae2nKe8QFbT7Zqj9r0ZU62wYrf4iJbifmIjwH6qFXi3PiTb4r4OQ6yhf5gGgzYqqT0DTGoE3Ro7LXdHktT0futPnwtvD03HCFfNJ9attad4t7N2tcq3yQSzJaU2rHUZHUe460G2KVnbvp8S7PHvjDeX4S+7ePmWVf+ysfmavOjp71w0/HXLIMtjdGk4GPvWyUKP1Kc/Wty+25q7WWfbnk5RKjraP8wIzQct6WXBRqS1m6sIfhGShLzS+hSeMn2BIP0rrFCQlICQAAOAPKuO3WVJ3svcLGULA8j0NdXaQuJu2l7VPUrKn4raln/Sxz+uaCYooooOcdYa31Um/3SI3epTUdiU42hDAS3hIUccgA9B61TZUiTMeXJlvPSHVEBbrqysn0yT8qtz13t1p11qBF7touNtkynEPMjG9JC8pUjJHI58x161o6svlkmRY1u0vaHLdBacLzin8F55zGBkhR4Az1Pn5VFNTsCjpb0jLkfvPz1k/ypSn/YaZlLvsKWDobHQpmOg/of8AbTCPI61ULC5PFrspuEjuw87dJjq1IK9neB2QfDuzx4OM+VRXZi6WdXMSGZK5USdDMYSFoKAHUBKwynJyQlOcKIBPPWs15eiOaJ0lapyJDjUiYtDjUUAuLU2HMJTnjPebOvHrWlLTdLPrLT9x1GIaJXfoS2IW0OFtRLe6UBxkBaUhSfCCSPOinYaiLvqW1WhYZlSN8pQyiIwkuvr+TacqNS9VXs7hRW7GqW3HaTJkS5JefCRvcw8sDcrqcAAfSiMbGrn03wR7xARaICoLkpDsx9IcwlaE+IDwp/F0yTWR/Vj01pw6btT89KElXxb+WI3HosjK/wCVJHvWK6QIc7tJtQmxWZAZtMh1sOthQQsOsgKGehGTz71Z54At8kDj7lX9xoFxJ1OzqD9n3ojDtzkrgPKlR7cjvAy460kbVKJ2o5Kh4jVg0LNu4cXZL1DYjLt0CIUd06XFL3BacqOAAfuug9etb/Z8023oawBttCN1uYUranGSW05J96827/r9ff8Ay+D/AOuRQWOvh6V9ooK3phJjX7U0TPh+NRJQPQONJz/rIUfrVkqt2YhWrtRuA+FIit/UIJ/3hViB460HKWq4ao+rrzEZQVkXB4IQhJJOVkgAefUVIWDW+qbI23Atc11TLeQ3FUwHAnqTgY3ep61mv09qB2qTrg7u7pi671lHKgEqAJHvxmsVogSbHeWrzMkMmBHUtxMtqSlQl5SobW8HcoqzgjHGVZxiopzdm2qrlqXTy5tyEbv0yFNZaQUggBJ6ZPPNFQ/YWwRolX/i19P6KaKqJe89lWmbtMfmLRLYkvrLji2ZB5UTknCsj9KSvaBptrSupF22O666x3KHW1u43EHjy9wa6jpNf8oG1Kzarw2nwjdFc+Z8SP8Af/Ogy9g8kPWG+W7cQ4l8OpAUQQFoCeCORyjyqz6SWqDePh5Ts5x6U0peZJzyMHCQVlYSOcbh9fKlX2N3gWvWjTLq9rNwbMcjy35BR+oI/mpp3P8A5kuEiQltcTvJTZYcYSlLTiDgr3gcqUTv45J8OKxby76XMTTyp15EtjUMuyC2KlRo65X3y4i5DbKJK0uhWxI8RHjAHHQc1iuCHrXZblEsUS73X41pILsy3OpltupxsUHSnC0hQSdpxjyJpgahlIsN5h6mOU255sRLiractpyS04RjPCiUkY/f9qiNSaluN9hy4djTJtsQR31OXB5vY6sob3FDaDhSeCnKlAcHgeY24rRYNX2W/DZDmoEhJ2rju5Q4FDqNp5ODxxUBpq9yIFttlthW8zJMt2e6kF4NhKW5BBySD/GKwW2zW1Uxi2GDHVBaub6UMqQClIEZOMenPnUXYbSqMm3SrdcJcV5iJEDYKw6hJkqPfeFeepQk8EciiJ+0Xb7Y1ja7h8OqOVWaaktKUFFJTIaSeR7prPH1bIuEaH3tnVHjXNp3uHzISs+FClcpAyOBVXsjF5t7tvnNSYL5+DZbShxhaMfGv7jkhRztUn06H2otqL0sWG2p+z0iEClDp3qKu9D7eSOOndk9fMUE/pq+yoWndMW2DazNecsbUlR+IS2EJSlCfMc/irzZNTQFXyfe57iILMu029xCHVgnKlyMJGOVHywBUHaYF3bNmSu7paDECNCb+EjBKu5W5sIJWVc/dA5AHXpWaxWW3xLYZDTG+R9mQFB11RcWnc6vcElX4R7DAoLNC1s9cVyRa9NXaUiO8WXFb2GylQwcFK3AocEHkCtn9o7vjP7HXfH/AH8X/wCWqm+5Lsl0fvFnQhTq3p650ZStqZaGnU7ef3VjecH6HjpM3XV7F1tq7XZlONX2U4InwjqdjsUq/GtQ9EJ3KyMgkAA80Hiwy3VaXveoCwW3rnJdeZacUnIACWmwTnb+4PPHNS+lWDDjKSt66htpsfdTthSkdcoUkdPLGSAMVo6hmM6ft9ts8FAS0EJZbSptK0qAwkI2qI3E5BwCDwajtTzP2Z7OrjI2tRpE7c2yhlothCnBtGEnkEJBJ+RrHdnfE10ufchrrK+Ous6bnPxEl14H1CllQ/Q0y9Jdj8e8WaFdZt0dZMtoO92yykEA8gEnOePalhBhOXCZGgRhh2Q4lhGOcFRwK65hRm4cNiMyMNstpbSPQAYFacUTpPTEPS1p+zoLz7rXeKcKnyCrJx6AccUVO0VUfCcCk52xa5tcyA/pyAhMxwrSX5APgYKSCAkj8Sv0HPypxOIDiFIUkKSoYIPmK50vOnIOjtdfC3NakWpxSVxiY4eS4yo4WhQJGNoJGRk9DQUlKnGHG3W1KbdSUuNrxyDnKVD8s10JEnN620nCvUZ3upkUKTJSgryDt+8R4SDz4VDHJGB51Se0iNo2FGhMWqWlDzsVtIWwj4o/DoGUAFSxsCjjkcnHzqs9nGsHNI3ne/uXbpOEym05O30WB5kfqPpU7araazmDnsLsR61ps93ciqbnN/cRfDlTSh0IT4U58hkn3JqsWzQGl4d2VZdQW91Uh1SlQJnxbyEzEdSkgKwHEjgjzAyPPFlutnVKPx1jCXY80Fx11l8NqVlKduFY/BkZ4yR5dSK9sz7XqC0MwL0gd04ltLT63koK3QBgpwrchfRQ6EZFZiccS7ald331VbUOjNL26f8ACW7T0iU63HL7hEqWrBJwhHhVwVYVyeBtqct3Znoi4W+NMj2x/un2kuIzMkDgjI4KgajNV2qdELj99gIvcRm3SGGbg3GDj4Uvbs71AHltPjT6kkCtuDZ9PphIeYSuVDWjbGNtkTXtpHQKCFEJHtxW3nSH+CfRv+bHv7c//wAdH+CbRg6Wx7+2v/8AHWFGnIIcVDeiyfjlYLSkPT+4AIz4l7sA9fOsX2Fb3ILi2YcwSI5+/wC8VcAlQ5A7sbsq+maDb/wT6N/zY9/bn/8AjqG1JoHSFpTFbjWZ91+S5sT/AI1KWEJSMlRSlWTjjj3qQlWS0tsRJTMK49w4SHEqVcC4CDzhIOUjrgqHpUZd7fYBdo7Fst/2zNYkNuNxG33ny2nHj70uKLaPL8WDQYoekdCfs65drtanoQYWtt9szJOQsKwAkFWSVeEgdecVK6M0xB0u1KvrtvMOTMwiNDW6pxbCD+FvconK1HBPkOnQZrYs2nWbGw1c9QuMrdjKUuLDit/cxVLX+4kDK1+IDcR8gK8vOP6puSWV7PhEKUCwSptfd9N6T/GlQGQQCnkchQJzacOunp7uZ6YbM0vUFzluLD8ZwyUKmR1pKmVJCUgp5AJyPDg5HClJ65qgds2pE3e/t2iErdDtuUKCein+iv6o8PzKqvOvtUM6JsQtdvkKfvElva2tZTuaR07w4GBjolOMe2AaTGlnGm9QRXZDzbW3vFJffV4W3Ni9iyT6L2n51KxiDV1N88dN21N3jSFzhX2RaSRHc4S8PDkpIwccoJBOMj6GuhdI6stmq4Ak25whxOA9HXw4yfQj+4jg1zbpt1tqZM+MkNtsPQZCZHerx32UEpGfNW/aR8qd3Y1pQ2Gw/aMtvFwuKUrVnq21+4n267j7n2rbkYdFFFAVT+07Sn7U6fUiMhJuMUl2Ko8ZPmjPoofqBVwoxQJWy9jlxmhlzU90DSW20toYiYUtKE9ElShgcex+dUXW+kpukrqqNICnIjpJiySOHE+h9FDzH1rqTAqM1BY4GoLa5b7pHS7HX08lIV5KSfIj1oEL2ddoUjSzghTwuRaFqyUjlbBPVSPUeqfy56uOzWqyT5Ea8WZ5l2EGyG0M/gSSolXT1J5BHVKemK5vvMaPCu82JCkKkRo762m3iMFYScZ4+X1ra05qS7abl/EWeYpnJ+8aV4mnP6SfP58H3qTET21W016dLvXWRDt0uXOglstObGW0uBReyQEY9CSQKhLvb9KTpUxUtPwMhshEiZHWuNk8eEupwFHkcEmqxau1ex3yKiFqmI5AcKgrvmlFTQUDkKCh4kH/APZqyJs1ovkd5+xXplwvOreDjLiFkOKSoDKk8kArJwok+VScx06U9Ofy4eWtGqRG+Fg6nmOx21lSW5gQ/sJ5/ENqvMdSa2FacuqpPxbuomW3QMFxqEAQMY81kdPatORo+ftlllUVJWvhKCQX2+8QoBwlOOEI2gEEcnyNeV6RnuP3Fa0M90+0hLDYdDYSU92fFhBBHhOBggcjGFcTdbw1Glp/09N6VsduS4LnfblNQ6vcph6aQgngY7tGMjkDBz196m7XcLREsTkiyQSmIxx8PFj7FZwDwjjyIP1qNZ0i/nv5s1ttXhJ7oYQlW1vJA4A8bYPyrE/q/SGjoBhIuLTxZJxHibXXMk5wQngdfPHTmrGWbRpVjicy3bzZZVznMPtFtcZ0pU43IWQpkYAWEjByFo4KcjBAPWoDV2t7XomKu32tSZ17UBvKiDtISAFvEYyrAHHU/rVI1Z2tXe7oXGs6Da4iuN6VZfUP6Q4T9Ofel3kkkkkknJJ5yaRHLM3mYx7NidMl3Oa5LmvOSJT6sqWrlS1HyA/QAU1dL9jyJ1g+Iv0iTDuD+FNIZx9ynHAWCDlR8x5cCs/YnpO0yYSdRyFplTEPKbbaUBtjEY5x5qwQQfIH604R0FacyWs/Y5Nh6mjLuEqLLtDSu8WRlK3MdEFJ8icZ5PANOkDA9q+4FFAUUUUBRRRQFRWqFXBNguH2M13twLCkx05A8ZGAcn06/SpWig49lRn4clyNMacZkNnC23UkLSfcGsRIHUgfOuqNU6Qs+qY/d3SNl1Iw3Ib8LjfyV6ex4qh6Y7Hvs3UhlXaS1Nt8chcdATguq8u8HTA46dT6DigVUvTF+gwmp0qzzERXUBaHe73DB6Zxyn64qIYd2L72O4ULHAcaVgj6iuxsVDXTSmn7sVKuNnhPqPVamgFH6jmg5ri6q1HERtj365pSOgMpSgP6xNZ1631YsYVqK4Y9nAP7hUbe4f2febhCAwI8p1oD2SsgfoBWlUVtTLpcZ2TOuM2TnqH5K1j8icVigRJE98R7fGdku9O7YQVkfQU5+yLRlluGlGbpdrXHlynn3Shbyd21AVtAA6eRP1ppxIcaEyGocZlhsdENICR+QoOS7pbJ1omGHc4rkWSEhZacxnB6HjitSulO0vRSNW2pJjbEXSNlUZxXAV6oUfQ4+h5qv6R7HrfbyiTqJ0XCR1DCcpZR8/Nf149qqIn/AJP785LlzY+GeNteSHESMfdh1PhIB8yRjp/DzToHSsbLTbLSWmm0ttoGEoSAAkegFZKAooooCiiigKKKKAooooCiiigKKKKCi3jst03d7rKuMoTA/Jc7xzu3tqckc4GK0j2O6VAJBn/2j/6r7RQXawWqNZLRFtsLf8PHRtRvOVYznk1IUUUBRRRQFFFFAUUUUBRRRQf/2Q==" alt="University Logo">
+    </a>
+</div>
+
+<div class="main-container">
+
+    <!-- ===== UNIVERSITY NAME ===== -->
+    <div class="university">KL University, Vaddeswaram Vijayawada</div>
+
+    <!-- ===== EVEN SEMESTER WITH EMOJI ===== -->
+    <div class="semester">📔 Even Semester ✍️</div>
+
+    <!-- ===== TIMETABLE ===== -->
+    <div class="timetable-box">
+        <div class="title">Time Table for CSE Students</div>
+
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>7:10 - 8:00</th>
+                <th>8:00 - 8:50</th>
+                <th>9:20 - 10:10</th>
+                <th>10:10 - 11:00</th>
+                <th>11:10 - 12:00</th>
+                <th>12:00 - 12:50</th>
+            </tr>
+
+            <tr>
+                <td>Monday</td>
+                <td>DDCA</td>
+                <td>DDCA</td>
+                <td>DSA</td>
+                <td>DSA</td>
+                <td>FEDUI</td>
+                <td>FEDUI</td>
+            </tr>
+
+            <tr>
+                <td>Tuesday</td>
+                <td>MTFAI</td>
+                <td>MTFAI</td>
+                <td>FEDUI</td>
+                <td>FEDUI</td>
+                <td>DSA</td>
+                <td>DSA</td>
+            </tr>
+
+            <tr>
+                <td>Wednesday</td>
+                <td>DDCA</td>
+                <td>DDCA</td>
+                <td>FEDUI</td>
+                <td>FEDUI</td>
+                <td>DSA</td>
+                <td>DSA</td>
+            </tr>
+
+            <tr>
+                <td>Thursday</td>
+                <td>DSA</td>
+                <td>DSA</td>
+                <td>FEDUI</td>
+                <td>FEDUI</td>
+                <td>CSE</td>
+                <td>CSE</td>
+            </tr>
+
+            <tr>
+                <td>Friday</td>
+                <td>DSA</td>
+                <td>DSA</td>
+                <td>FEDUI</td>
+                <td>FEDUI</td>
+                <td>CSE</td>
+                <td>CSE</td>
+            </tr>
+
+            <tr>
+                <td>Saturday</td>
+                <td>MTFAI</td>
+                <td>MTFAI</td>
+                <td>FEDUI</td>
+                <td>FEDUI</td>
+                <td>DDCA</td>
+                <td>DDCA</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
